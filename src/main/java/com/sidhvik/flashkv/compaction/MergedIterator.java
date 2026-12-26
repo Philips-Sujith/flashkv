@@ -108,6 +108,11 @@ public final class MergedIterator implements Iterator<Entry>, Closeable {
 
     @Override
     public void close() throws IOException {
+        closeSources(sources);
+    }
+
+    /** Also for a caller whose constructor call failed, leaving nothing to close. */
+    public static void closeSources(List<Source> sources) throws IOException {
         for (Source source : sources) {
             if (source.iterator() instanceof Closeable closeable) {
                 closeable.close();
