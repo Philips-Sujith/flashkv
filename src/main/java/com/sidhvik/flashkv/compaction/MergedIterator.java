@@ -111,7 +111,7 @@ public final class MergedIterator implements Iterator<Entry>, Closeable {
         closeSources(sources);
     }
 
-    /** Also for a caller whose constructor call failed, leaving nothing to close. */
+    /** Closes every source. Static, so it also works when the constructor has failed. */
     public static void closeSources(List<Source> sources) throws IOException {
         for (Source source : sources) {
             if (source.iterator() instanceof Closeable closeable) {
